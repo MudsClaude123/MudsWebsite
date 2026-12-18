@@ -108,13 +108,13 @@ h2{font-size:28px!important}
 </sc-for>
 </select>
 </label>
-<a href="{{waHref}}" onClick="{{submitLead}}" aria-busy="{{leadBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:8px;text-align:center">Claim Your Free Consultation</a>
+<a href="#" role="button" onClick="{{submitLead}}" aria-busy="{{leadBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:8px;text-align:center">Claim Your Free Consultation</a>
 <sc-if value="{{leadMsg}}" hint-placeholder-val="{{ false }}">
 <div role="status" aria-live="polite" style="font-size:13px;font-weight:600;line-height:1.5;color:{{leadMsgColor}}">{{leadMsg}}
-<sc-if value="{{leadShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{waHref}}" style="color:#0B2A4A;font-weight:700">Send on WhatsApp instead</a></sc-if>
+<sc-if value="{{leadShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{waHref}}" target="_blank" rel="noopener noreferrer" style="color:#0B2A4A;font-weight:700">Chat with us on WhatsApp (optional)</a></sc-if>
 </div>
 </sc-if>
-<div style="font-size:12px;color:#5B6F86;line-height:1.5">This opens WhatsApp with your details pre-filled so you can send them to our team.</div>
+<div style="font-size:12px;color:#5B6F86;line-height:1.5">Your details are sent securely to our team, who will contact you. You can also chat with us on WhatsApp after submitting.</div>
 </div>
 </div>
 </div>
@@ -372,8 +372,13 @@ h2{font-size:28px!important}
 <input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="width:18px;height:18px">
 I agree to receive updates over call, email and WhatsApp.
 </label>
-<a href="{{ctaHref}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:16px 20px;border-radius:4px;text-align:center;opacity:{{ctaOp}}">Get Free Consultancy</a>
-<div style="font-size:12px;color:#5B6F86;line-height:1.5">This opens WhatsApp with your details pre-filled so you can send them to our team. Or call +91 95996 53306.</div>
+<a href="#" role="button" onClick="{{submitPopup}}" aria-busy="{{popBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:16px 20px;border-radius:4px;text-align:center;opacity:{{ctaOp}}">Get Free Consultancy</a>
+<sc-if value="{{popMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="font-size:13px;font-weight:600;line-height:1.5;color:{{popMsgColor}}">{{popMsg}}
+<sc-if value="{{popShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{ctaWaHref}}" target="_blank" rel="noopener noreferrer" style="color:#0B2A4A;font-weight:700">Chat with us on WhatsApp (optional)</a></sc-if>
+</div>
+</sc-if>
+<div style="font-size:12px;color:#5B6F86;line-height:1.5">Your details are sent securely to our team, who will contact you. Or call +91 95996 53306.</div>
 </div>
 </div>
 </div>
@@ -385,45 +390,63 @@ I agree to receive updates over call, email and WhatsApp.
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { popup: false, consent: true, query: '', tab: 0, name: '', phone: '', email: '', service: 'Private Limited Company Registration', leadStatus: '', leadError: '' };
+    this.state = { popup: false, consent: true, query: '', tab: 0, name: '', phone: '', email: '', service: 'Private Limited Company Registration', leadStatus: '', leadError: '', popStatus: '', popError: '' };
   }
-  leadWaHref(s) {
-    return 'https://wa.me/917042621771?text=' + encodeURIComponent('Hello Muds Assets Distribution, I would like a free consultation. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Service: ' + s.service + '.');
+  enquiryWaHref(s, withQuery) {
+    const text = 'Hello Muds Assets Distribution, I would like a free consultation. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Service: ' + s.service + '.' + (withQuery && s.query ? ' Query: ' + s.query + '.' : '');
+    return 'https://wa.me/917042621771?text=' + encodeURIComponent(text);
   }
-  submitLead(e) {
+  submitEnquiry(e, form) {
+    // Never follow the link: the enquiry is saved through our own API first.
     if (e && e.preventDefault) e.preventDefault();
+    const key = form === 'popup' ? 'pop' : 'lead';
     const s = this.state;
-    if (s.leadStatus === 'saving' || s.leadStatus === 'saved') return;
+    const status = s[key + 'Status'];
+    if (status === 'saving' || status === 'saved') return;
     const name = (s.name || '').trim();
     const phone = (s.phone || '').trim();
     const email = (s.email || '').trim();
+    const query = form === 'popup' ? (s.query || '').trim() : '';
     const digits = phone.replace(/\D/g, '');
     let problem = '';
     if (name.length < 2) problem = 'Please enter your name.';
     else if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 13) problem = 'Please enter a valid phone number.';
     else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problem = 'Please enter a valid email address.';
+    else if (form === 'popup' && !s.consent) problem = 'Please tick the box to agree to be contacted.';
     if (problem) {
-      this.setState({ leadStatus: 'invalid', leadError: problem });
+      this.setState({ [key + 'Status']: 'invalid', [key + 'Error']: problem });
       return;
     }
-    this.setState({ leadStatus: 'saving', leadError: '' });
-    const waHref = this.leadWaHref(s);
+    this.setState({ [key + 'Status']: 'saving', [key + 'Error']: '' });
+    const fail = (msg) => this.setState({ [key + 'Status']: 'error', [key + 'Error']: msg || '' });
+    let timer = null;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (ctrl) timer = setTimeout(() => ctrl.abort(), 30000);
     fetch('/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, phone: phone, email: email, service: s.service })
+      body: JSON.stringify({ name: name, phone: phone, email: email, service: s.service, query: query, form: form }),
+      signal: ctrl ? ctrl.signal : undefined
     })
       .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d && d.ok === true, d: d })))
       .then((res) => {
-        if (!res.ok) {
-          const msg = res.d && Array.isArray(res.d.fields) ? 'Please check your details and try again.' : '';
-          this.setState({ leadStatus: 'error', leadError: msg });
-          return;
-        }
-        this.setState({ leadStatus: 'saved', leadError: '' });
-        setTimeout(() => { window.location.href = waHref; }, 1500);
+        if (timer) clearTimeout(timer);
+        if (!res.ok) return fail(res.d && Array.isArray(res.d.fields) ? 'Please check your details and try again.' : '');
+        this.setState({ [key + 'Status']: 'saved', [key + 'Error']: '' });
       })
-      .catch(() => this.setState({ leadStatus: 'error', leadError: '' }));
+      .catch(() => { if (timer) clearTimeout(timer); fail(''); });
+  }
+  enquiryView(st, err) {
+    return {
+      busy: st === 'saving' ? 'true' : 'false',
+      msg: st === 'saving' ? 'Saving your details…'
+        : st === 'saved' ? 'Thank you! Your enquiry has been received. Our team will contact you shortly.'
+        : st === 'invalid' ? err
+        : st === 'error' ? (err || 'Sorry, we could not save your details. Please try again, or call us on +91 95996 53306.')
+        : '',
+      color: st === 'saved' ? '#1E7B4F' : st === 'saving' ? '#33506E' : '#B3261E',
+      showWa: st === 'saved'
+    };
   }
   componentDidMount() {
     this._shown = false;
@@ -449,6 +472,8 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state;
+    const leadV = this.enquiryView(s.leadStatus, s.leadError);
+    const popV = this.enquiryView(s.popStatus, s.popError);
     const L = {
       'Private Limited Company': '/private-limited-company-registration', 'LLP Registration': '/llp-registration', 'LLP': '/llp-registration', 'One Person Company': '/one-person-company-registration', 'Partnership Firm': '/partnership-firm-registration', 'Sole Proprietorship': '/sole-proprietorship-registration', 'Section 8 Company and NGO': '/section-8-company-registration', 'Section 8 Company': '/section-8-company-registration',
       'Annual Compliance': '/private-limited-company-annual-compliance', 'Bookkeeping and Accounting': '/bookkeeping-and-accounting-services', 'MCA Services': '/change-in-director', 'Event-based Compliance': '/issue-of-shares',
@@ -499,9 +524,11 @@ class Component extends DCLogic {
       showPopup: s.popup,
       query: s.query,
       consent: s.consent,
-      setQuery: (e) => this.setState({ query: e.target.value }),
-      toggleConsent: () => this.setState({ consent: !s.consent }),
-      ctaHref: s.consent ? 'https://wa.me/917042621771?text=' + encodeURIComponent('Hello Muds Assets Distribution, I would like a free consultation. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Service: ' + s.service + '. Query: ' + s.query + '.') : '#',
+      setQuery: (e) => this.setState({ query: e.target.value, popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      toggleConsent: () => this.setState({ consent: !s.consent, popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      ctaWaHref: this.enquiryWaHref(s, true),
+      submitPopup: (e) => this.submitEnquiry(e, 'popup'),
+      popBusy: popV.busy, popMsg: popV.msg, popMsgColor: popV.color, popShowWa: popV.showWa,
       ctaOp: s.consent ? '1' : '0.5',
       openPopup: () => this.openNow(),
       closePopup: () => this.setState({ popup: false }),
@@ -520,20 +547,13 @@ class Component extends DCLogic {
         { label: 'YouTube', href: 'https://www.youtube.com/@ShwetaGuptaCompaniesAct2013/videos', d: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z' }
       ],
       name: s.name, phone: s.phone, email: s.email, service: s.service,
-      setName: (e) => this.setState({ name: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
-      setPhone: (e) => this.setState({ phone: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
-      setEmail: (e) => this.setState({ email: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
-      setService: (e) => this.setState({ service: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
-      waHref: this.leadWaHref(s),
-      submitLead: (e) => this.submitLead(e),
-      leadBusy: s.leadStatus === 'saving' ? 'true' : 'false',
-      leadMsg: s.leadStatus === 'saving' ? 'Saving your details…'
-        : s.leadStatus === 'saved' ? 'Thank you! Your details have been received. Opening WhatsApp…'
-        : s.leadStatus === 'invalid' ? s.leadError
-        : s.leadStatus === 'error' ? (s.leadError || 'Sorry, we could not save your details. Please try again.')
-        : '',
-      leadMsgColor: s.leadStatus === 'saved' ? '#1E7B4F' : s.leadStatus === 'saving' ? '#33506E' : '#B3261E',
-      leadShowWa: s.leadStatus === 'error',
+      setName: (e) => this.setState({ name: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '', popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      setPhone: (e) => this.setState({ phone: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '', popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      setEmail: (e) => this.setState({ email: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '', popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      setService: (e) => this.setState({ service: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '', popStatus: s.popStatus === 'saving' ? 'saving' : '' }),
+      waHref: this.enquiryWaHref(s, false),
+      submitLead: (e) => this.submitEnquiry(e, 'hero'),
+      leadBusy: leadV.busy, leadMsg: leadV.msg, leadMsgColor: leadV.color, leadShowWa: leadV.showWa,
       serviceOptions: [
         { label: 'Private Limited Company Registration' },
         { label: 'LLP Registration' },

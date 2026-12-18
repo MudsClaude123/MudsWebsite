@@ -9,7 +9,7 @@
 //   FORM_SECRET        – shared secret, checked by the Apps Script
 //
 // Request sent to Apps Script (POST, application/json):
-//   { secret, name, phone, email, service, source, submittedAt }
+//   { secret, name, phone, email, service, query, source, submittedAt }
 // The Apps Script must reply with JSON containing { "success": true }
 // (or { "ok": true } / { "status": "success" }) only after the row is written.
 // Anything else is treated as a failure.
@@ -29,7 +29,11 @@ const SERVICE_OPTIONS = [
   'Other services'
 ];
 
-const LIMITS = { name: 100, phone: 20, email: 254 };
+const LIMITS = { name: 100, phone: 20, email: 254, query: 1000 };
+const SOURCES = {
+  hero: 'Website - Claim your free consultation',
+  popup: 'Website - Get a Quote popup'
+};
 const UPSTREAM_TIMEOUT_MS = 15000;
 const RATE_LIMIT = { windowMs: 60 * 1000, max: 10 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -62,6 +66,8 @@ function validate(body) {
   const phone = clean(body.phone, LIMITS.phone);
   const email = clean(body.email, LIMITS.email).toLowerCase();
   const service = clean(body.service, 100);
+  const query = clean(body.query, LIMITS.query);
+  const form = body.form === 'popup' ? 'popup' : 'hero';
   const errors = [];
 
   if (name.length < 2) errors.push('name');
@@ -70,7 +76,7 @@ function validate(body) {
   if (email && !EMAIL_RE.test(email)) errors.push('email');
   if (!SERVICE_OPTIONS.includes(service)) errors.push('service');
 
-  return { errors, data: { name, phone, email, service } };
+  return { errors, data: { name, phone, email, service, query, form } };
 }
 
 function sameOrigin(req) {
@@ -156,7 +162,8 @@ module.exports = async function handler(req, res) {
     phone: sheetSafe(data.phone),
     email: sheetSafe(data.email),
     service: data.service,
-    source: 'Website - Claim your free consultation',
+    query: sheetSafe(data.query),
+    source: SOURCES[data.form],
     submittedAt: new Date().toISOString()
   };
 
@@ -176,6 +183,7 @@ module.exports = async function handler(req, res) {
     try { result = JSON.parse(text); } catch (e) { /* not JSON */ }
 
     if (upstream.ok && upstreamConfirmed(result)) {
+      console.log('[enquiry] saved to Google Sheets', { form: data.form, service: data.service });
       return send(res, 200, { ok: true });
     }
     console.error('[enquiry] Apps Script did not confirm save', {
