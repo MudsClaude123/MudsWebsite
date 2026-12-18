@@ -108,7 +108,12 @@ h2{font-size:28px!important}
 </sc-for>
 </select>
 </label>
-<a href="{{waHref}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:8px;text-align:center">Claim Your Free Consultation</a>
+<a href="{{waHref}}" onClick="{{submitLead}}" aria-busy="{{leadBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:8px;text-align:center">Claim Your Free Consultation</a>
+<sc-if value="{{leadMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="font-size:13px;font-weight:600;line-height:1.5;color:{{leadMsgColor}}">{{leadMsg}}
+<sc-if value="{{leadShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{waHref}}" style="color:#0B2A4A;font-weight:700">Send on WhatsApp instead</a></sc-if>
+</div>
+</sc-if>
 <div style="font-size:12px;color:#5B6F86;line-height:1.5">This opens WhatsApp with your details pre-filled so you can send them to our team.</div>
 </div>
 </div>
@@ -380,7 +385,45 @@ I agree to receive updates over call, email and WhatsApp.
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { popup: false, consent: true, query: '', tab: 0, name: '', phone: '', email: '', service: 'Private Limited Company Registration' };
+    this.state = { popup: false, consent: true, query: '', tab: 0, name: '', phone: '', email: '', service: 'Private Limited Company Registration', leadStatus: '', leadError: '' };
+  }
+  leadWaHref(s) {
+    return 'https://wa.me/917042621771?text=' + encodeURIComponent('Hello Muds Assets Distribution, I would like a free consultation. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Service: ' + s.service + '.');
+  }
+  submitLead(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const s = this.state;
+    if (s.leadStatus === 'saving' || s.leadStatus === 'saved') return;
+    const name = (s.name || '').trim();
+    const phone = (s.phone || '').trim();
+    const email = (s.email || '').trim();
+    const digits = phone.replace(/\D/g, '');
+    let problem = '';
+    if (name.length < 2) problem = 'Please enter your name.';
+    else if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 13) problem = 'Please enter a valid phone number.';
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problem = 'Please enter a valid email address.';
+    if (problem) {
+      this.setState({ leadStatus: 'invalid', leadError: problem });
+      return;
+    }
+    this.setState({ leadStatus: 'saving', leadError: '' });
+    const waHref = this.leadWaHref(s);
+    fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, phone: phone, email: email, service: s.service })
+    })
+      .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d && d.ok === true, d: d })))
+      .then((res) => {
+        if (!res.ok) {
+          const msg = res.d && Array.isArray(res.d.fields) ? 'Please check your details and try again.' : '';
+          this.setState({ leadStatus: 'error', leadError: msg });
+          return;
+        }
+        this.setState({ leadStatus: 'saved', leadError: '' });
+        setTimeout(() => { window.location.href = waHref; }, 1500);
+      })
+      .catch(() => this.setState({ leadStatus: 'error', leadError: '' }));
   }
   componentDidMount() {
     this._shown = false;
@@ -477,11 +520,20 @@ class Component extends DCLogic {
         { label: 'YouTube', href: 'https://www.youtube.com/@ShwetaGuptaCompaniesAct2013/videos', d: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z' }
       ],
       name: s.name, phone: s.phone, email: s.email, service: s.service,
-      setName: (e) => this.setState({ name: e.target.value }),
-      setPhone: (e) => this.setState({ phone: e.target.value }),
-      setEmail: (e) => this.setState({ email: e.target.value }),
-      setService: (e) => this.setState({ service: e.target.value }),
-      waHref: 'https://wa.me/917042621771?text=' + encodeURIComponent('Hello Muds Assets Distribution, I would like a free consultation. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Service: ' + s.service + '.'),
+      setName: (e) => this.setState({ name: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
+      setPhone: (e) => this.setState({ phone: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
+      setEmail: (e) => this.setState({ email: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
+      setService: (e) => this.setState({ service: e.target.value, leadStatus: s.leadStatus === 'saving' ? 'saving' : '' }),
+      waHref: this.leadWaHref(s),
+      submitLead: (e) => this.submitLead(e),
+      leadBusy: s.leadStatus === 'saving' ? 'true' : 'false',
+      leadMsg: s.leadStatus === 'saving' ? 'Saving your details…'
+        : s.leadStatus === 'saved' ? 'Thank you! Your details have been received. Opening WhatsApp…'
+        : s.leadStatus === 'invalid' ? s.leadError
+        : s.leadStatus === 'error' ? (s.leadError || 'Sorry, we could not save your details. Please try again.')
+        : '',
+      leadMsgColor: s.leadStatus === 'saved' ? '#1E7B4F' : s.leadStatus === 'saving' ? '#33506E' : '#B3261E',
+      leadShowWa: s.leadStatus === 'error',
       serviceOptions: [
         { label: 'Private Limited Company Registration' },
         { label: 'LLP Registration' },
