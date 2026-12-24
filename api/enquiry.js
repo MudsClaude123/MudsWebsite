@@ -5,8 +5,12 @@
 // to the enquiries Google Sheet.
 //
 // Secrets live only in Vercel environment variables and never reach the browser:
-//   GOOGLE_SCRIPT_URL  – the Apps Script web app /exec URL
-//   FORM_SECRET        – shared secret, checked by the Apps Script
+//   GOOGLE_SCRIPT_URL          – the Apps Script web app /exec URL
+//   FORM_SECRET                – shared secret, checked by the Apps Script
+//   SUPABASE_URL               – optional: https://<project>.supabase.co
+//   SUPABASE_SERVICE_ROLE_KEY  – optional: service_role / secret key
+// When the Supabase variables are set, every enquiry is also inserted into the
+// table public.enquiries (see supabase/enquiries.sql).
 //
 // Request sent to Apps Script (POST, application/json):
 //   { secret, name, phone, email, service, query, source, submittedAt }
@@ -154,29 +158,53 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { ok: false, error: 'Please check your details.', fields: errors });
   }
 
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
-  const secret = process.env.FORM_SECRET;
-  if (!scriptUrl || !secret) {
-    console.error('[enquiry] GOOGLE_SCRIPT_URL or FORM_SECRET is not set');
+  const sheetConfigured = Boolean(process.env.GOOGLE_SCRIPT_URL && process.env.FORM_SECRET);
+  const dbConfigured = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  if (!sheetConfigured && !dbConfigured) {
+    console.error('[enquiry] Neither Google Sheets nor Supabase is configured');
     return send(res, 500, { ok: false, error: 'Enquiry service is not configured.' });
   }
 
-  const payload = {
-    secret,
-    name: sheetSafe(data.name),
-    phone: sheetSafe(data.phone),
-    email: sheetSafe(data.email),
+  const record = {
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
     service: data.service,
-    query: sheetSafe(data.query),
+    query: data.query,
     source: SOURCES[data.form],
-    submittedAt: new Date().toISOString()
+    form: data.form
   };
 
+  // Save to both stores in parallel. The visitor sees success if at least one
+  // of them confirms the save, so a lead is never lost because one is down.
+  const [sheetOk, dbOk] = await Promise.all([
+    sheetConfigured ? saveToSheet(record) : Promise.resolve(null),
+    dbConfigured ? saveToSupabase(record) : Promise.resolve(null)
+  ]);
+
+  if (sheetOk || dbOk) {
+    console.log('[enquiry] saved', { form: data.form, sheet: sheetOk, database: dbOk });
+    return send(res, 200, { ok: true });
+  }
+  return send(res, 502, { ok: false, error: 'We could not save your details.' });
+};
+
+async function saveToSheet(record) {
+  const payload = {
+    secret: process.env.FORM_SECRET,
+    name: sheetSafe(record.name),
+    phone: sheetSafe(record.phone),
+    email: sheetSafe(record.email),
+    service: record.service,
+    query: sheetSafe(record.query),
+    source: record.source,
+    submittedAt: new Date().toISOString()
+  };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
     // Apps Script answers a POST with a 302 to googleusercontent.com; fetch follows it.
-    const upstream = await fetch(scriptUrl, {
+    const upstream = await fetch(process.env.GOOGLE_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -186,22 +214,50 @@ module.exports = async function handler(req, res) {
     const text = await upstream.text();
     let result = null;
     try { result = JSON.parse(text); } catch (e) { /* not JSON */ }
-
-    if (upstream.ok && upstreamConfirmed(result)) {
-      console.log('[enquiry] saved to Google Sheets', { form: data.form, service: data.service });
-      return send(res, 200, { ok: true });
-    }
-    console.error('[enquiry] Apps Script did not confirm save', {
-      status: upstream.status,
-      body: text.slice(0, 300)
-    });
-    return send(res, 502, { ok: false, error: 'We could not save your details.' });
+    if (upstream.ok && upstreamConfirmed(result)) return true;
+    console.error('[enquiry] Apps Script did not confirm save', { status: upstream.status, body: text.slice(0, 300) });
+    return false;
   } catch (e) {
     console.error('[enquiry] Apps Script request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
-    return send(res, 502, { ok: false, error: 'We could not save your details.' });
+    return false;
   } finally {
     clearTimeout(timer);
   }
-};
+}
+
+// Inserts one row into the Supabase table public.enquiries through its REST API.
+// The service-role/secret key bypasses row level security and stays server-side.
+async function saveToSupabase(record) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/enquiries';
+  const headers = { 'Content-Type': 'application/json', apikey: key, Prefer: 'return=minimal' };
+  if (key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + key; // legacy JWT service_role key
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        name: record.name,
+        phone: record.phone,
+        email: record.email || null,
+        service: record.service,
+        query: record.query || null,
+        source: record.source,
+        form: record.form
+      }),
+      signal: controller.signal
+    });
+    if (r.status === 201 || r.status === 204 || r.ok) return true;
+    console.error('[enquiry] Supabase insert failed', { status: r.status, body: (await r.text()).slice(0, 300) });
+    return false;
+  } catch (e) {
+    console.error('[enquiry] Supabase request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 module.exports.SERVICE_OPTIONS = SERVICE_OPTIONS;
