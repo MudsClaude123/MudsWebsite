@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recover Old Shares and Dividends – Muds Assets Distribution</title>
+<meta name="description" content="Recover physical shares, IEPF shares and unclaimed dividends, and transfer shares to legal heirs. Free case review by Chartered Accountants, Company Secretaries and Advocates at Muds.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap">
+<style>
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0B2A4A;background:#FFFFFF}
+a{color:inherit}
+input,select{font-family:'Inter',system-ui,sans-serif}
+html,body{overflow-x:hidden}
+@media (max-width:700px){
+.sec{padding-left:18px!important;padding-right:18px!important}
+h1{font-size:36px!important;letter-spacing:-0.5px!important}
+h2{font-size:28px!important}
+.card{padding:20px!important}
+.enq{display:none!important}
+.fab{right:12px!important;bottom:12px!important;flex-direction:row!important}
+.fab a{padding:11px 16px!important;font-size:13px!important}
+}
+</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;color:#0B2A4A;background:#FFFFFF">
+
+<!-- Connect strip -->
+<div style="background:#071C33;color:#D3DEEB;font-size:13px;padding:10px 24px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:center;align-items:center">
+<span>Connect with us anywhere:</span>
+<a href="https://wa.me/917042621771" style="color:#FFFFFF;font-weight:600">WhatsApp +91 70426 21771</a>
+<a href="tel:+919599653306" style="color:#FFFFFF;font-weight:600">Call +91 95996 53306</a>
+<a href="tel:08069204610" style="color:#FFFFFF;font-weight:600">Customer care 0806 920 4610</a>
+<a href="mailto:info@muds.co.in" style="color:#FFFFFF;font-weight:600">info@muds.co.in</a>
+<span>Mon–Sat, 10 AM–7 PM</span>
+</div>
+
+<!-- Nav -->
+<div class="sec" style="background:#071C33;padding:16px 48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:24px;font-weight:700;color:#FFFFFF;letter-spacing:-0.3px"><a href="./" style="color:inherit;text-decoration:none">Muds <span style="color:{{accent}}">Assets Distribution</span></a></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;font-weight:500;color:#D3DEEB">
+<a href="#services" style="text-decoration:none">Services</a>
+<a href="#process" style="text-decoration:none">How it works</a>
+<a href="#why" style="text-decoration:none">Why us</a>
+<a href="#faq" style="text-decoration:none">FAQs</a>
+<a href="#contact" style="text-decoration:none">Contact</a>
+</div>
+<button onClick="{{openPopup}}" style="cursor:pointer;font-family:'Inter',system-ui,sans-serif;background:{{accent}};color:#0B2A4A;font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;padding:13px 24px;border-radius:8px;border:none">Contact Us →</button>
+</div>
+
+<!-- Hero -->
+<div id="enquire" class="sec" style="background:#0B2A4A;color:#FFFFFF;padding:64px 48px 72px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-1px">Recover Your Old Shares and Dividends with <span style="color:{{accent}}">Muds</span></h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#D3DEEB;max-width:560px">Physical share certificates, IEPF claims, transmission to legal heirs and demat conversion, handled end to end by Chartered Accountants, Company Secretaries and Advocates. Start with a free case review.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<button onClick="{{openPopup}}" style="cursor:pointer;font-family:'Inter',system-ui,sans-serif;background:{{accent}};color:#0B2A4A;font-weight:700;font-size:16px;letter-spacing:1px;text-transform:uppercase;padding:16px 32px;border-radius:8px;border:none">Get in Touch</button>
+<a href="https://wa.me/917042621771" style="color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:15px 28px;border-radius:8px;border:1.5px solid #FFFFFF">WhatsApp us</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<div style="display:flex;align-items:center;gap:12px;background:#10355A;border:1px solid #2F4D6E;border-radius:12px;padding:10px 18px 10px 14px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="{{accent}}"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path></svg>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:14px;font-weight:700;color:#FFFFFF">Google · 4.5/5</div>
+<div style="font-size:12px;color:#9FB3CA">1000+ reviews</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;background:#10355A;border:1px solid #2F4D6E;border-radius:12px;padding:10px 18px 10px 14px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#00B67A"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"></path></svg>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:14px;font-weight:700;color:#FFFFFF">Trustpilot · 4.1/5</div>
+<div style="font-size:12px;color:#9FB3CA">Rated on Trustpilot</div>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:8px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+<div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:34px;font-weight:700;color:{{accent}}">{{s.value}}</div>
+<div style="font-size:13px;color:#D3DEEB">{{s.label}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- Lead form -->
+<div class="card" style="flex:1 1 380px;min-width:0;max-width:460px;background:#FFFFFF;color:#0B2A4A;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;font-weight:700;line-height:1.2">Get a free share recovery review</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Your name
+<input type="text" value="{{name}}" onChange="{{setName}}" placeholder="Enter your name" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A">
+</label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Phone number
+<input type="text" value="{{phone}}" onChange="{{setPhone}}" placeholder="+91" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A">
+</label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Email
+<input type="text" value="{{email}}" onChange="{{setEmail}}" placeholder="Enter your email" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A">
+</label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Company name(s) of the shares
+<input type="text" value="{{company}}" onChange="{{setCompany}}" placeholder="For example: Reliance, Tata Steel" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A">
+</label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Shareholder status
+<select value="{{status}}" onChange="{{setStatus}}" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A;background:#FFFFFF">
+<sc-for list="{{statusOptions}}" as="o" hint-placeholder-count="3">
+<option value="{{o.label}}">{{o.label}}</option>
+</sc-for>
+</select>
+</label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">Other details (optional)
+<textarea value="{{details}}" onChange="{{setDetails}}" placeholder="Folio number, number of shares, anything you know" rows="2" style="font-size:15px;padding:12px 14px;border:1.5px solid #B8C4D3;border-radius:8px;color:#0B2A4A;font-family:'Inter',system-ui,sans-serif;resize:vertical"></textarea>
+</label>
+<a href="#" role="button" onClick="{{submitLead}}" aria-busy="{{leadBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:16px;padding:15px 20px;border-radius:8px;text-align:center">Get My Free Case Review</a>
+<sc-if value="{{leadMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="font-size:13px;font-weight:600;line-height:1.5;color:{{leadMsgColor}}">{{leadMsg}}
+<sc-if value="{{leadShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{waHref}}" target="_blank" rel="noopener noreferrer" style="color:#0B2A4A;font-weight:700">Chat with us on WhatsApp (optional)</a></sc-if>
+</div>
+</sc-if>
+<div style="font-size:12px;color:#5B6F86;line-height:1.5">Your details are sent securely to our team, who will contact you. You can also chat with us on WhatsApp after submitting.</div>
+</div>
+</div>
+</div>
+
+<!-- Why strip -->
+<div class="sec" style="background:#F4F7FB;padding:28px 48px">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:20px">
+<sc-for list="{{strip}}" as="p" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:16px;font-weight:700">{{p.title}}</div>
+<div style="font-size:14px;line-height:1.5;color:#33506E">{{p.text}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<!-- Process with visuals -->
+<div id="process" style="padding:88px 48px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:56px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;line-height:1.15;font-weight:700">Recover your shares in four steps</h2>
+<div style="font-size:17px;color:#33506E;max-width:620px;line-height:1.6">From your first enquiry to shares credited in your demat account, we handle the tracing, paperwork and follow-up.</div>
+</div>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center;flex-direction:{{st.dir}}">
+<div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="width:44px;height:44px;border-radius:50%;background:#0B2A4A;color:#FFFFFF;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center">{{st.no}}</div>
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:30px;font-weight:700;line-height:1.2">{{st.title}}</div>
+<div style="font-size:16px;line-height:1.7;color:#33506E">{{st.text}}</div>
+</div>
+<div class="card" style="flex:1 1 400px;min-width:0;background:#F4F7FB;border-radius:16px;padding:28px">
+<div style="background:#FFFFFF;border-radius:12px;border:1px solid #D9E1EB;overflow:hidden">
+<div style="background:#0B2A4A;padding:10px 14px;display:flex;gap:6px;align-items:center">
+<div style="width:9px;height:9px;border-radius:50%;background:#F29A1F"></div>
+<div style="width:9px;height:9px;border-radius:50%;background:#6F8AA8"></div>
+<div style="width:9px;height:9px;border-radius:50%;background:#6F8AA8"></div>
+<div style="font-size:12px;color:#D3DEEB;margin-left:8px">{{st.window}}</div>
+</div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{st.rows}}" as="r" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #E3E8EF;border-radius:8px;padding:12px 14px;font-size:14px">
+<span style="color:#33506E">{{r.label}}</span>
+<span style="font-weight:700;color:#0B2A4A">{{r.value}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;justify-content:center">
+<a href="#enquire" style="background:#0B2A4A;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;padding:15px 32px;border-radius:8px">Start your share recovery</a>
+</div>
+</div>
+</div>
+
+<!-- Lost certificates banner -->
+<div class="sec" style="padding:0 48px 24px">
+<div class="card" style="max-width:1200px;margin:0 auto;background:#0B2A4A;color:#FFFFFF;border-radius:16px;padding:32px 40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;min-width:0">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;font-weight:700">Found old share certificates at home?</div>
+<div style="font-size:15px;color:#D3DEEB;margin-top:6px;line-height:1.6">Even if the certificates are lost, damaged or in a deceased family member's name, the shares can often still be recovered. Tell us what you have and we will check it for free.</div>
+</div>
+<button onClick="{{openPopup}}" style="cursor:pointer;font-family:'Inter',system-ui,sans-serif;background:{{accent}};color:#0B2A4A;font-weight:700;font-size:15px;padding:14px 26px;border-radius:8px;border:none">Check my case</button>
+</div>
+</div>
+
+<!-- Services -->
+<div id="services" style="padding:72px 48px 88px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;line-height:1.15;font-weight:700">Share recovery services</h2>
+<div style="font-size:17px;color:#33506E;max-width:640px;line-height:1.6">Whatever state your shares are in, we know the route to get them back.</div>
+</div>
+<div class="card" style="background:#F4F7FB;border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px">
+<sc-for list="{{services}}" as="it" hint-placeholder-count="6">
+<a href="#enquire" style="text-decoration:none;color:inherit;background:#FFFFFF;border:1px solid #E3E8EF;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:17px;font-weight:700">{{it.title}}</div>
+<div style="font-size:14px;line-height:1.6;color:#33506E">{{it.text}}</div>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- Why choose (dark) -->
+<div id="why" style="background:#0B2A4A;color:#FFFFFF;padding:88px 48px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:700px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;line-height:1.15;font-weight:700">Why choose Muds for share recovery?</h2>
+<div style="font-size:17px;color:#D3DEEB;line-height:1.6">Specialists in getting your shares back, not just filling forms.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+<div class="card" style="flex:1 1 440px;min-width:0;background:#10355A;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:18px;font-weight:700;color:#9FB3CA;padding-bottom:12px">Typical agents and online portals</div>
+<sc-for list="{{others}}" as="o" hint-placeholder-count="5">
+<div style="font-size:15px;line-height:1.5;color:#9FB3CA;padding:12px 0;border-top:1px solid #2F4D6E">{{o.text}}</div>
+</sc-for>
+</div>
+<div class="card" style="flex:1 1 440px;min-width:0;background:#FFFFFF;color:#0B2A4A;border-radius:14px;padding:32px;display:flex;flex-direction:column;gap:6px">
+<div style="font-size:18px;font-weight:700;color:#B35F00;padding-bottom:12px">With Muds Assets Distribution</div>
+<sc-for list="{{muds}}" as="m" hint-placeholder-count="5">
+<div style="font-size:15px;line-height:1.5;padding:12px 0;border-top:1px solid #E3E8EF">{{m.text}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Testimonials -->
+<div class="sec" style="padding:88px 48px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:42px;line-height:1.15;font-weight:700">Numbers that speak for us</h2>
+<div style="font-size:17px;color:#33506E;max-width:620px;line-height:1.6">The scale and experience behind every case we handle.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:24px">
+<sc-for list="{{proof}}" as="r" hint-placeholder-count="3">
+<div class="card" style="background:#F4F7FB;border:1px solid #E3E8EF;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:52px;line-height:1;font-weight:700;color:#0B2A4A">{{r.value}}</div>
+<div style="width:40px;height:4px;border-radius:2px;background:{{accent}}"></div>
+<div style="font-size:18px;font-weight:700;margin-top:6px">{{r.label}}</div>
+<div style="font-size:15px;line-height:1.6;color:#33506E">{{r.text}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- FAQs -->
+<div id="faq" class="sec" style="padding:0 48px 88px">
+<div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:36px;line-height:1.15;font-weight:700;text-align:center">Frequently asked questions</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="6">
+<div style="border:1px solid #E3E8EF;border-radius:12px;background:#F4F7FB;overflow:hidden">
+<button onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="cursor:pointer;width:100%;text-align:left;font-family:'Inter',system-ui,sans-serif;font-size:16px;font-weight:700;color:#0B2A4A;background:transparent;border:none;padding:18px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center">{{f.q}}<span aria-hidden="true" style="font-size:22px;line-height:1;color:#B35F00">{{f.icon}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 22px 18px;font-size:15px;line-height:1.7;color:#33506E">{{f.a}}</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<!-- Reach us anywhere -->
+<div class="sec" style="padding:72px 48px;background:#FFFFFF">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:32px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:40px;line-height:1.15;font-weight:700">Connect with Muds, your way</h2>
+<div style="font-size:17px;color:#33506E;max-width:640px;line-height:1.6">Message, call, visit or request a callback. Choose whatever is easiest for you.</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px">
+<sc-for list="{{channels}}" as="ch" hint-placeholder-count="6">
+<a href="{{ch.href}}" style="text-decoration:none;color:#0B2A4A;border:1.5px solid #E3E8EF;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:6px;background:#F4F7FB">
+<div style="font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B35F00">{{ch.kind}}</div>
+<div style="font-size:18px;font-weight:700">{{ch.title}}</div>
+<div style="font-size:14px;line-height:1.5;color:#33506E">{{ch.text}}</div>
+</a>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center">
+<span style="font-size:15px;font-weight:600;color:#33506E">Follow us:</span>
+<sc-for list="{{socials}}" as="so" hint-placeholder-count="4">
+<a href="{{so.href}}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#0B2A4A;border:1.5px solid #E3E8EF;background:#F4F7FB;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;min-height:44px;box-sizing:border-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="{{so.d}}"></path></svg>{{so.label}}</a>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:center">
+<button onClick="{{openPopup}}" style="cursor:pointer;font-family:'Inter',system-ui,sans-serif;background:#0B2A4A;color:#FFFFFF;font-weight:700;font-size:16px;padding:15px 32px;border-radius:8px;border:none">Request a callback</button>
+</div>
+</div>
+</div>
+
+<!-- Contact CTA -->
+<div id="contact" style="background:#F4F7FB;padding:72px 48px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:38px;line-height:1.15;font-weight:700">Have old share certificates? Let us check them.</h2>
+<div style="font-size:17px;line-height:1.6;color:#33506E">Get a free case review. We will tell you what can be recovered, which documents are needed and how long it will take.</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="https://wa.me/917042621771" style="background:#0B2A4A;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:16px 30px;border-radius:8px">WhatsApp +91 70426 21771</a>
+<a href="tel:+919599653306" style="color:#0B2A4A;text-decoration:none;font-weight:600;font-size:16px;padding:15px 30px;border-radius:8px;border:1.5px solid #0B2A4A">Call +91 95996 53306</a>
+</div>
+</div>
+</div>
+
+<!-- Mega footer -->
+<div class="sec" style="background:#071C33;color:#B9C8DA;padding:56px 48px 32px;font-size:14px;line-height:1.8">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 280px;min-width:0">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;font-weight:700;color:#FFFFFF">Muds Assets Distribution</div>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=IDC-31b+Sector-16+MG+Road+Gurgaon+Haryana+122007" style="display:block;margin-top:10px;color:inherit;text-decoration:none">IDC-31b, Sector-16, Main MG Road, Gurgaon, Haryana 122007</a>
+<a href="tel:+911141182222" style="display:block;margin-top:10px;color:inherit;text-decoration:none">Office: +91-11-41182222</a>
+<a href="tel:+919599653306" style="display:block;color:inherit;text-decoration:none">Phone: +91 95996 53306</a>
+<a href="https://wa.me/917042621771" style="display:block;color:inherit;text-decoration:none">WhatsApp: +91 70426 21771</a>
+<a href="tel:08069204610" style="display:block;color:inherit;text-decoration:none">Customer care: 0806 920 4610</a>
+<a href="mailto:info@muds.co.in" style="display:block;color:inherit;text-decoration:none">Email: info@muds.co.in</a>
+<div>Monday to Saturday, 10 AM – 7 PM</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+<sc-for list="{{socials}}" as="so" hint-placeholder-count="4">
+<a href="{{so.href}}" target="_blank" rel="noopener" aria-label="{{so.label}}" style="width:44px;height:44px;border-radius:50%;background:#10355A;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="{{so.d}}"></path></svg></a>
+</sc-for>
+</div>
+</div>
+<sc-for list="{{footerCols}}" as="c" hint-placeholder-count="4">
+<div style="flex:1 1 180px;min-width:0">
+<div style="font-weight:700;color:#F5B25A;margin-bottom:6px">{{c.title}}</div>
+<sc-for list="{{c.items}}" as="i" hint-placeholder-count="5">
+<a href="{{i.href}}" style="display:block;color:inherit;text-decoration:none">{{i.label}}</a>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="border-top:1px solid #1F3A5A;padding-top:20px;font-size:13px;color:#8DA2BB">© Muds Assets Distribution. All rights reserved.</div>
+</div>
+</div>
+
+<!-- Floating connect buttons -->
+<div class="fab" style="position:fixed;right:20px;bottom:20px;z-index:50;display:flex;flex-direction:column;gap:10px;align-items:flex-end">
+<a href="https://wa.me/917042621771" style="background:#0F7A3A;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,0.25)">WhatsApp us</a>
+<a href="tel:+919599653306" style="background:#0B2A4A;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,0.25)">Call now</a>
+</div>
+<button class="enq" onClick="{{openPopup}}" style="position:fixed;right:0;top:45%;z-index:50;cursor:pointer;font-family:'Inter',system-ui,sans-serif;background:#0B2A4A;color:#FFFFFF;font-weight:700;font-size:15px;letter-spacing:3px;text-transform:uppercase;padding:20px 12px;border:none;border-radius:8px 0 0 8px;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:0 4px 14px rgba(0,0,0,0.25)">Enquiry</button>
+
+<!-- Enquiry / exit-intent popup -->
+<sc-if value="{{showPopup}}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box">
+<div style="background:#F4F7FB;color:#0B2A4A;border-radius:6px;max-width:480px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;max-height:100%;overflow:auto;border-bottom:6px solid #0B2A4A">
+<div style="background:#0B2A4A;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 24px">
+<div style="font-family:'Source Serif 4',Georgia,serif;font-size:26px;font-weight:700;letter-spacing:1px;text-transform:uppercase">Free Case Review</div>
+<button onClick="{{closePopup}}" aria-label="Close" style="cursor:pointer;font-size:24px;line-height:1;background:transparent;border:none;color:#FFFFFF;min-width:44px;min-height:44px">×</button>
+</div>
+<div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:14px;line-height:1.6;color:#33506E">Tell us about your shares and our team will get back to you with what can be recovered, the documents needed and the timeline.</div>
+<input type="text" aria-label="Name" value="{{name}}" onChange="{{setName}}" placeholder="Name" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF">
+<input type="text" aria-label="Email" value="{{email}}" onChange="{{setEmail}}" placeholder="Email" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF">
+<input type="text" aria-label="Mobile number" value="{{phone}}" onChange="{{setPhone}}" placeholder="Mobile Number" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF">
+<input type="text" aria-label="Company name" value="{{company}}" onChange="{{setCompany}}" placeholder="Company name(s) of the shares" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF">
+<select aria-label="Shareholder status" value="{{status}}" onChange="{{setStatus}}" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF">
+<sc-for list="{{statusOptions}}" as="o" hint-placeholder-count="3">
+<option value="{{o.label}}">{{o.label}}</option>
+</sc-for>
+</select>
+<textarea aria-label="Other details" value="{{details}}" onChange="{{setDetails}}" placeholder="Other details (optional): folio number, number of shares" rows="3" style="font-size:15px;padding:13px 14px;border:1.5px solid #B8C4D3;border-radius:4px;color:#0B2A4A;background:#FFFFFF;font-family:'Inter',system-ui,sans-serif;resize:vertical"></textarea>
+<label style="display:flex;gap:10px;align-items:center;font-size:14px;color:#33506E">
+<input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}" style="width:18px;height:18px">
+I agree to receive updates over call, email and WhatsApp.
+</label>
+<a href="#" role="button" onClick="{{submitPopup}}" aria-busy="{{popBusy}}" style="background:{{accent}};color:#0B2A4A;text-decoration:none;font-weight:700;font-size:17px;letter-spacing:1px;text-transform:uppercase;padding:16px 20px;border-radius:4px;text-align:center;opacity:{{ctaOp}}">Get Free Consultancy</a>
+<sc-if value="{{popMsg}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="font-size:13px;font-weight:600;line-height:1.5;color:{{popMsgColor}}">{{popMsg}}
+<sc-if value="{{popShowWa}}" hint-placeholder-val="{{ false }}"> <a href="{{ctaWaHref}}" target="_blank" rel="noopener noreferrer" style="color:#0B2A4A;font-weight:700">Chat with us on WhatsApp (optional)</a></sc-if>
+</div>
+</sc-if>
+<div style="font-size:12px;color:#5B6F86;line-height:1.5">Your details are sent securely to our team, who will contact you. Or call +91 95996 53306.</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"popupOn":{"editor":"boolean","default":true},"accent":{"editor":"color","default":"#F29A1F","options":["#F29A1F","#2BB3A3","#E4572E","#6C8CFF"]},"$preview":{"width":1360,"height":5200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { popup: false, consent: true, faq: -1, name: '', phone: '', email: '', company: '', status: 'Shareholder is alive', details: '', leadStatus: '', leadError: '', popStatus: '', popError: '' };
+  }
+  enquiryWaHref(s) {
+    const text = 'Hello Muds Assets Distribution, I need help recovering shares. Name: ' + s.name + '. Phone: ' + s.phone + '. Email: ' + s.email + '. Company: ' + s.company + '. Shareholder: ' + s.status + '.' + (s.details ? ' Details: ' + s.details + '.' : '');
+    return 'https://wa.me/917042621771?text=' + encodeURIComponent(text);
+  }
+  submitEnquiry(e, form) {
+    // Never follow the link: the enquiry is saved through our own API first.
+    if (e && e.preventDefault) e.preventDefault();
+    const key = form === 'popup' ? 'pop' : 'lead';
+    const s = this.state;
+    const status = s[key + 'Status'];
+    if (status === 'saving' || status === 'saved') return;
+    const name = (s.name || '').trim();
+    const phone = (s.phone || '').trim();
+    const email = (s.email || '').trim();
+    const company = (s.company || '').trim();
+    const details = (s.details || '').trim();
+    const digits = phone.replace(/\D/g, '');
+    let problem = '';
+    if (name.length < 2) problem = 'Please enter your name.';
+    else if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 13) problem = 'Please enter a valid phone number.';
+    else if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) problem = 'Please enter a valid email address.';
+    else if (company.length < 2) problem = 'Please enter the company name of the shares.';
+    else if (form === 'popup' && !s.consent) problem = 'Please tick the box to agree to be contacted.';
+    if (problem) {
+      this.setState({ [key + 'Status']: 'invalid', [key + 'Error']: problem });
+      return;
+    }
+    this.setState({ [key + 'Status']: 'saving', [key + 'Error']: '' });
+    const fail = (msg) => this.setState({ [key + 'Status']: 'error', [key + 'Error']: msg || '' });
+    let timer = null;
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    if (ctrl) timer = setTimeout(() => ctrl.abort(), 30000);
+    fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, phone: phone, email: email, company: company, status: s.status, details: details, form: form }),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok && d && d.ok === true, d: d })))
+      .then((res) => {
+        if (timer) clearTimeout(timer);
+        if (!res.ok) return fail(res.d && Array.isArray(res.d.fields) ? 'Please check your details and try again.' : '');
+        this.setState({ [key + 'Status']: 'saved', [key + 'Error']: '' });
+      })
+      .catch(() => { if (timer) clearTimeout(timer); fail(''); });
+  }
+  enquiryView(st, err) {
+    return {
+      busy: st === 'saving' ? 'true' : 'false',
+      msg: st === 'saving' ? 'Saving your details…'
+        : st === 'saved' ? 'Thank you! Your enquiry has been received. Our share recovery team will contact you shortly.'
+        : st === 'invalid' ? err
+        : st === 'error' ? (err || 'Sorry, we could not save your details. Please try again, or call us on +91 95996 53306.')
+        : '',
+      color: st === 'saved' ? '#1E7B4F' : st === 'saving' ? '#33506E' : '#B3261E',
+      showWa: st === 'saved'
+    };
+  }
+  componentDidMount() {
+    this._shown = false;
+    try { this._shown = sessionStorage.getItem('mudsSharePopupShown') === '1'; } catch (e) {}
+    this._mo = (e) => {
+      if (!e.relatedTarget && e.clientY <= 0) this.autoOpen();
+    };
+    document.addEventListener('mouseout', this._mo);
+    this._t = setTimeout(() => this.autoOpen(), 45000);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('mouseout', this._mo);
+    clearTimeout(this._t);
+  }
+  autoOpen() {
+    if (this._shown || this.props.popupOn === false) return;
+    this.openNow();
+  }
+  openNow() {
+    this._shown = true;
+    try { sessionStorage.setItem('mudsSharePopupShown', '1'); } catch (e) {}
+    this.setState({ popup: true });
+  }
+  renderVals() {
+    const s = this.state;
+    const leadV = this.enquiryView(s.leadStatus, s.leadError);
+    const popV = this.enquiryView(s.popStatus, s.popError);
+    const keep = (st) => (st === 'saving' ? 'saving' : '');
+    const edit = (field) => (e) => this.setState({ [field]: e.target.value, leadStatus: keep(s.leadStatus), popStatus: keep(s.popStatus) });
+    const faqs = [
+      { q: 'My share certificates are lost. Can the shares still be recovered?', a: 'Often, yes. The company\u2019s registrar can issue a replacement after verification, now usually as a Letter of Confirmation that is then credited to your demat account. We prepare the affidavit, indemnity and other documents and follow up until it is done.' },
+      { q: 'The shareholder has passed away. Can the family claim the shares?', a: 'Yes. Nominees or legal heirs can apply for transmission of the shares into their names. The documents needed depend on whether there is a nominee, a will or a succession certificate, and on the value of the holding. We tell you exactly what applies to your case.' },
+      { q: 'What is IEPF and how are shares claimed from it?', a: 'When dividends stay unclaimed for seven consecutive years, the company transfers those shares to the Investor Education and Protection Fund (IEPF). They can be claimed back by filing Form IEPF-5 with supporting documents. We handle the filing and the verification with the company.' },
+      { q: 'Do I need a demat account?', a: 'Yes. Shares in paper form can no longer be transferred, so recovered shares are credited to a demat account. If you do not have one, we guide you through opening it.' },
+      { q: 'How long does recovery take, and what does it cost?', a: 'It depends on the company, the documents you have and whether IEPF or legal heirs are involved. After a free review of your case, we give you a clear timeline and quotation before you commit.' },
+      { q: 'What details should I share to get started?', a: 'The company name, the shareholder\u2019s name, and folio or certificate numbers if you have them. Old dividend letters or certificates help too. Do not worry if some of this is missing; we can often trace holdings from the shareholder\u2019s name and address.' }
+    ];
+    const L = {
+      'Recovery of Physical Shares': '#services', 'IEPF Claims': '#services', 'Transmission to Legal Heirs': '#services', 'Lost or Damaged Certificates': '#services',
+      'Demat of Physical Shares': '#services', 'Unclaimed Dividends': '#services', 'FAQs': '#faq', 'Contact us': '#contact',
+      'Muds main website': 'https://mudswebsite.vercel.app/', 'Business registration': 'https://mudswebsite.vercel.app/#services', 'Compliance and tax': 'https://mudswebsite.vercel.app/#services', 'Trademark and IPR': 'https://mudswebsite.vercel.app/#services'
+    };
+    return {
+      accent: this.props.accent ?? '#F29A1F',
+      showPopup: s.popup,
+      consent: s.consent,
+      toggleConsent: () => this.setState({ consent: !s.consent, popStatus: keep(s.popStatus) }),
+      ctaWaHref: this.enquiryWaHref(s),
+      submitPopup: (e) => this.submitEnquiry(e, 'popup'),
+      popBusy: popV.busy, popMsg: popV.msg, popMsgColor: popV.color, popShowWa: popV.showWa,
+      ctaOp: s.consent ? '1' : '0.5',
+      openPopup: () => this.openNow(),
+      closePopup: () => this.setState({ popup: false }),
+      channels: [
+        { kind: 'WhatsApp', title: '+91 70426 21771', text: 'Chat with our team and share photos of your certificates on WhatsApp.', href: 'https://wa.me/917042621771' },
+        { kind: 'Call', title: '+91 95996 53306', text: 'Speak to an expert, Monday to Saturday, 10 AM to 7 PM.', href: 'tel:+919599653306' },
+        { kind: 'Customer care', title: '0806 920 4610', text: 'Support for existing clients and service queries.', href: 'tel:08069204610' },
+        { kind: 'Visit us', title: 'Gurgaon head office', text: 'IDC-31b, Sector-16, Main MG Road, Gurgaon, Haryana 122007', href: 'https://www.google.com/maps/search/?api=1&query=IDC-31b+Sector-16+MG+Road+Gurgaon+Haryana+122007' },
+        { kind: 'Email', title: 'info@muds.co.in', text: 'Write to us with your query or documents and our team will respond.', href: 'mailto:info@muds.co.in' },
+        { kind: 'YouTube', title: 'Watch our videos', text: 'Explainers on the Companies Act, 2013 and compliance topics.', href: 'https://www.youtube.com/@ShwetaGuptaCompaniesAct2013/videos' }
+      ],
+      socials: [
+        { label: 'LinkedIn', href: 'https://www.linkedin.com/company/muds-management-private-limited/', d: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S13.8 13.5 13.8 15.1V21H10z' },
+        { label: 'Facebook', href: 'https://www.facebook.com/mudsmanagement/', d: 'M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4V14h2.7v8z' },
+        { label: 'X', href: 'https://x.com/mudsmanagement1', d: 'M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.73H5.58z' },
+        { label: 'YouTube', href: 'https://www.youtube.com/@ShwetaGuptaCompaniesAct2013/videos', d: 'M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z' }
+      ],
+      name: s.name, phone: s.phone, email: s.email, company: s.company, status: s.status, details: s.details,
+      setName: edit('name'), setPhone: edit('phone'), setEmail: edit('email'),
+      setCompany: edit('company'), setStatus: edit('status'), setDetails: edit('details'),
+      waHref: this.enquiryWaHref(s),
+      submitLead: (e) => this.submitEnquiry(e, 'hero'),
+      leadBusy: leadV.busy, leadMsg: leadV.msg, leadMsgColor: leadV.color, leadShowWa: leadV.showWa,
+      statusOptions: [
+        { label: 'Shareholder is alive' },
+        { label: 'Shareholder has passed away (legal heir)' },
+        { label: 'Not sure' }
+      ],
+      stats: [
+        { value: '35,000+', label: 'Clients served' },
+        { value: '110+', label: 'Professionals' },
+        { value: '2013', label: 'Serving since' }
+      ],
+      strip: [
+        { title: 'Free case review', text: 'Find out what can be recovered before you commit.' },
+        { title: 'CA, CS and Advocates', text: 'One team for tracing, documentation and legal heir matters.' },
+        { title: 'Document guidance', text: 'Clear checklists for affidavits, indemnities and claim forms.' },
+        { title: 'Dedicated case manager', text: 'A single point of contact until your shares are credited.' }
+      ],
+      steps: [
+        { no: '1', dir: 'row', title: 'Share your details', text: 'Tell us the company name, the shareholder and anything you have, such as old certificates or dividend letters. Our team reviews your case for free.', window: 'Case form', rows: [ { label: 'Company', value: '[Company name]' }, { label: 'Shareholder', value: '[Name]' }, { label: 'Phone', value: '[Your number]' } ] },
+        { no: '2', dir: 'row-reverse', title: 'We trace your holdings', text: 'We check company, registrar and IEPF records to find the shares, any unclaimed dividends and the current status of the holding.', window: 'Holding search', rows: [ { label: 'Registrar records', value: 'Checked' }, { label: 'IEPF status', value: 'Checked' }, { label: 'Unclaimed dividends', value: 'Identified' } ] },
+        { no: '3', dir: 'row', title: 'We prepare and file the documents', text: 'Affidavits, indemnity bonds, transmission and IEPF claim forms, prepared and filed by our professionals, with follow-up until approval.', window: 'Documentation', rows: [ { label: 'Affidavit and indemnity', value: 'Prepared' }, { label: 'Claim forms', value: 'Filed' }, { label: 'Follow-up', value: 'Ongoing' } ] },
+        { no: '4', dir: 'row-reverse', title: 'Shares credited to your demat account', text: 'Recovered shares are credited to your demat account, and unclaimed dividends are paid to your bank account where applicable.', window: 'Completion', rows: [ { label: 'Shares', value: 'Credited to demat' }, { label: 'Dividends', value: 'Claimed' }, { label: 'Case status', value: 'Closed' } ] }
+      ],
+      services: [
+        { title: 'Recovery of Physical Shares', text: 'Tracing old share certificates and holdings, and getting them into your name and demat account.' },
+        { title: 'IEPF Claims', text: 'Claiming shares and unclaimed dividends transferred to the Investor Education and Protection Fund.' },
+        { title: 'Transmission to Legal Heirs', text: 'Transferring shares of a deceased shareholder to nominees or legal heirs.' },
+        { title: 'Lost or Damaged Certificates', text: 'Replacement of lost, stolen or damaged share certificates through the registrar.' },
+        { title: 'Demat of Physical Shares', text: 'Converting paper share certificates into electronic form in your demat account.' },
+        { title: 'KYC, Name and Signature Updates', text: 'Fixing name mismatches, address and signature changes with the registrar.' },
+        { title: 'Unclaimed Dividends', text: 'Recovering dividends that were never received or encashed.' }
+      ],
+      others: [
+        { text: 'Mostly fill forms, with little help tracing holdings' },
+        { text: 'Little support when certificates are lost or in a deceased person\u2019s name' },
+        { text: 'No legal team for succession or legal heir issues' },
+        { text: 'Limited follow-up with companies, registrars and IEPF' },
+        { text: 'Support handled through a general queue' }
+      ],
+      muds: [
+        { text: 'Tracing of holdings through company, registrar and IEPF records' },
+        { text: 'Chartered Accountants, Company Secretaries and Advocates on one team' },
+        { text: 'End-to-end documentation: affidavits, indemnities, transmission and IEPF-5' },
+        { text: 'Regular follow-up until your shares are credited' },
+        { text: 'A dedicated point of contact from start to finish' }
+      ],
+      proof: [
+        { value: '35,000+', label: 'Clients served', text: 'Individuals and businesses who have trusted us with their legal, compliance and share matters.' },
+        { value: '110+', label: 'Professionals', text: 'Chartered Accountants, Company Secretaries and Advocates working as one team.' },
+        { value: '2013', label: 'Serving since', text: 'Over a decade of compliance, legal and advisory experience.' }
+      ],
+      faqs: faqs.map((f, i) => ({
+        q: f.q, a: f.a,
+        open: s.faq === i,
+        expanded: s.faq === i ? 'true' : 'false',
+        icon: s.faq === i ? '\u2212' : '+',
+        toggle: () => this.setState({ faq: s.faq === i ? -1 : i })
+      })),
+      footerCols: ((cols) => cols.map((c) => ({ title: c.title, items: c.items.map((i) => ({ label: i.label, href: L[i.label] || '#contact' })) })))([
+        { title: 'Share Recovery', items: [ { label: 'Recovery of Physical Shares' }, { label: 'IEPF Claims' }, { label: 'Transmission to Legal Heirs' }, { label: 'Lost or Damaged Certificates' } ] },
+        { title: 'More services', items: [ { label: 'Demat of Physical Shares' }, { label: 'Unclaimed Dividends' }, { label: 'FAQs' }, { label: 'Contact us' } ] },
+        { title: 'Muds', items: [ { label: 'Muds main website' }, { label: 'Business registration' }, { label: 'Compliance and tax' }, { label: 'Trademark and IPR' } ] }
+      ])
+    };
+  }
+}
+</script>
+</body>
+</html>
