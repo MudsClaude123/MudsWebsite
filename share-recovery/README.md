@@ -7,14 +7,15 @@ deployed as its own Vercel project.
 
 1. Vercel → Add New → Project → import `MudsClaude123/MudsWebsite`.
 2. Root Directory: `share-recovery`. Framework Preset: Other.
-3. Environment Variables (Production): `GOOGLE_SCRIPT_URL` and `FORM_SECRET`,
-   with the same values as the main website project.
+3. No environment variables are needed: enquiries are forwarded to the main
+   website's API, which holds the Apps Script URL and secret.
 4. Deploy. Every push to `main` then redeploys both websites.
 
 ## Enquiries
 
 The form posts to `/api/enquiry` (this folder's `api/enquiry.js`), which forwards
-to the same Google Apps Script as the main site. Rows land in the "Website"
+server-to-server to https://mudswebsite.vercel.app/api/enquiry, which saves it
+through the Google Apps Script. Rows land in the "Website"
 spreadsheet, Enquiries tab, with:
 
 - Service: `Recovery of Shares`

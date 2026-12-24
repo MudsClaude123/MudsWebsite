@@ -1,18 +1,14 @@
 // Vercel serverless function for the Share Recovery website: POST /api/enquiry
 //
 // Validates the share recovery enquiry and forwards it server-to-server to the
-// same Google Apps Script as the main website, which appends a row to the
-// "Enquiries" tab of the Website spreadsheet.
+// main website's /api/enquiry (https://mudswebsite.vercel.app), which holds the
+// Google Apps Script URL and secret and saves the row to the "Enquiries" tab of
+// the Website spreadsheet. This project therefore needs no secrets of its own.
 //
-// Secrets live only in this Vercel project's environment variables:
-//   GOOGLE_SCRIPT_URL  – the Apps Script web app /exec URL
-//   FORM_SECRET        – shared secret, checked by the Apps Script
-//
-// Sent to Apps Script (POST, application/json):
-//   { secret, name, phone, email, service, query, source, submittedAt }
-// "service" is always "Recovery of Shares"; company, shareholder status and
-// details are combined into "query" so they land in the existing Query column.
-// The Apps Script must reply { "success": true } only after the row is written.
+// Saved as: Service "Recovery of Shares"; Query "Company: … | Shareholder: … |
+// Details: …"; Source "Share Recovery website - …". Success is reported only
+// when the main API confirms the row was saved.
+// Optional env var MAIN_ENQUIRY_API_URL overrides the main API address.
 
 'use strict';
 
@@ -22,10 +18,6 @@ const STATUS_OPTIONS = [
   'Shareholder has passed away (legal heir)',
   'Not sure'
 ];
-const SOURCES = {
-  hero: 'Share Recovery website - Free case review',
-  popup: 'Share Recovery website - Enquiry popup'
-};
 const LIMITS = { name: 100, phone: 20, email: 254, company: 300, details: 1000 };
 const UPSTREAM_TIMEOUT_MS = 15000;
 const RATE_LIMIT = { windowMs: 60 * 1000, max: 10 };
@@ -45,11 +37,6 @@ function rateLimited(ip) {
 function clean(value, max) {
   if (typeof value !== 'string') return '';
   return value.replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
-}
-
-// Stop spreadsheet formula injection: Sheets treats a leading = + - @ as a formula.
-function sheetSafe(value) {
-  return /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 
 function validate(body) {
@@ -142,54 +129,44 @@ module.exports = async function handler(req, res) {
     return send(res, 400, { ok: false, error: 'Please check your details.', fields: errors });
   }
 
-  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
-  const secret = process.env.FORM_SECRET;
-  if (!scriptUrl || !secret) {
-    console.error('[share-enquiry] GOOGLE_SCRIPT_URL or FORM_SECRET is not set');
-    return send(res, 500, { ok: false, error: 'Enquiry service is not configured.' });
-  }
-
-  const query = 'Company: ' + data.company
+  const query = ('Company: ' + data.company
     + ' | Shareholder: ' + data.status
-    + (data.details ? ' | Details: ' + data.details : '');
+    + (data.details ? ' | Details: ' + data.details : '')).slice(0, 1000);
 
-  const payload = {
-    secret,
-    name: sheetSafe(data.name),
-    phone: sheetSafe(data.phone),
-    email: sheetSafe(data.email),
-    service: SERVICE,
-    query: sheetSafe(query),
-    source: SOURCES[data.form],
-    submittedAt: new Date().toISOString()
-  };
-
+  // Forward server-to-server to the main website's enquiry API, which holds the
+  // Apps Script URL and secret and only answers ok:true once the row is saved.
+  const mainApi = process.env.MAIN_ENQUIRY_API_URL || 'https://mudswebsite.vercel.app/api/enquiry';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
   try {
-    // Apps Script answers a POST with a 302 to googleusercontent.com; fetch follows it.
-    const upstream = await fetch(scriptUrl, {
+    const upstream = await fetch(mainApi, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-      redirect: 'follow',
+      body: JSON.stringify({
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        service: SERVICE,
+        query,
+        form: 'share-' + data.form
+      }),
       signal: controller.signal
     });
     const text = await upstream.text();
     let result = null;
     try { result = JSON.parse(text); } catch (e) { /* not JSON */ }
 
-    if (upstream.ok && upstreamConfirmed(result)) {
+    if (upstream.ok && result && result.ok === true) {
       console.log('[share-enquiry] saved to Google Sheets', { form: data.form });
       return send(res, 200, { ok: true });
     }
-    console.error('[share-enquiry] Apps Script did not confirm save', {
+    console.error('[share-enquiry] main site API did not confirm save', {
       status: upstream.status,
       body: text.slice(0, 300)
     });
     return send(res, 502, { ok: false, error: 'We could not save your details.' });
   } catch (e) {
-    console.error('[share-enquiry] Apps Script request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
+    console.error('[share-enquiry] main site API request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
     return send(res, 502, { ok: false, error: 'We could not save your details.' });
   } finally {
     clearTimeout(timer);

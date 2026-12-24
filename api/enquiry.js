@@ -32,8 +32,12 @@ const SERVICE_OPTIONS = [
 const LIMITS = { name: 100, phone: 20, email: 254, query: 1000 };
 const SOURCES = {
   hero: 'Website - Claim your free consultation',
-  popup: 'Website - Get a Quote popup'
+  popup: 'Website - Get a Quote popup',
+  // Forwarded server-to-server by the Share Recovery website's own API.
+  'share-hero': 'Share Recovery website - Free case review',
+  'share-popup': 'Share Recovery website - Enquiry popup'
 };
+const SHARE_SERVICE = 'Recovery of Shares';
 const UPSTREAM_TIMEOUT_MS = 15000;
 const RATE_LIMIT = { windowMs: 60 * 1000, max: 10 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -67,14 +71,15 @@ function validate(body) {
   const email = clean(body.email, LIMITS.email).toLowerCase();
   const service = clean(body.service, 100);
   const query = clean(body.query, LIMITS.query);
-  const form = body.form === 'popup' ? 'popup' : 'hero';
+  const form = Object.prototype.hasOwnProperty.call(SOURCES, body.form) ? body.form : 'hero';
   const errors = [];
 
   if (name.length < 2) errors.push('name');
   const digits = phone.replace(/\D/g, '');
   if (!/^\+?[\d\s()-]+$/.test(phone) || digits.length < 10 || digits.length > 13) errors.push('phone');
   if (email && !EMAIL_RE.test(email)) errors.push('email');
-  if (!SERVICE_OPTIONS.includes(service)) errors.push('service');
+  const isShare = form.startsWith('share-');
+  if (isShare ? service !== SHARE_SERVICE : !SERVICE_OPTIONS.includes(service)) errors.push('service');
 
   return { errors, data: { name, phone, email, service, query, form } };
 }
