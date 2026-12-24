@@ -324,7 +324,24 @@ dialog.pop[open]{animation:popin .35s cubic-bezier(.2,.8,.2,1)}
 .ft-links a{color:#CDB6B1!important;font-weight:500!important}
 .ft-links a:hover{color:#fff!important}
 @media (max-width:1080px){.prods{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.prods,.vids{grid-template-columns:1fr}.brand b{font-size:15px}.track a{font-size:15px}}
+@media (max-width:640px){.prods,.vids{grid-template-columns:1fr}.brand{min-width:0}.brand b{font-size:15px;white-space:normal;line-height:1.2}.brand small{font-size:11px}.track a{font-size:15px}}
+
+
+/* product strip under header */
+.pstrip{background:rgba(255,255,255,.6);border-bottom:1px solid rgba(90,40,38,.1);border-top:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pstrip-in{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.plabel{flex:none;font:800 11.5px/1.25 var(--h);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;padding-right:16px;border-right:2px solid var(--accent-soft)}
+.plist{display:flex;gap:10px;flex:1;justify-content:space-between;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.plist::-webkit-scrollbar{display:none}
+.pchip{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:9px;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;transition:transform .2s,box-shadow .2s,border-color .2s;animation:chipin .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.15s + var(--i) * .07s)}
+.pchip:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:rgba(140,29,64,.35)}
+.pchip img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:#fff;transition:transform .35s}
+.pchip:hover img{transform:rotate(-8deg) scale(1.08)}
+.pchip b{display:block;font:800 13.5px/1.2 var(--h);color:var(--ink);white-space:nowrap}
+.pchip small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap}
+@keyframes chipin{from{opacity:0;transform:translateY(8px)}}
+@media (min-width:1241px){.plist{-webkit-mask:none;mask:none}}
+@media (max-width:640px){.plabel{display:none}.pstrip-in{padding-top:8px;padding-bottom:8px}.plist{-webkit-mask:none;mask:none;gap:6px}.pchip{padding:3px;flex:1 1 0;min-width:0;justify-content:center;max-width:56px}.pchip img{width:100%;max-width:46px;height:auto;aspect-ratio:1}.pchip span{display:none}}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -433,6 +450,13 @@ dialog.pop[open]{animation:popin .35s cubic-bezier(.2,.8,.2,1)}
     <button class="btn btn-dark hdr-cta" type="button" data-open-pop>Free consultation</button>
   </div>
 </header>
+
+<nav class="pstrip" aria-label="Our products">
+  <div class="wrap pstrip-in">
+    <a class="plabel" href="#products">Our<br>products</a>
+    <div class="plist"><a class="pchip" href="https://muds.co.in/recovery-of-shares/" target="_blank" rel="noopener" style="--i:0" title="Dadaji's Sandook"><img src="img/dadaji.png" alt="Dadaji's Sandook" width="40" height="40"><span><b>Dadaji's Sandook</b><small>Shares</small></span></a><a class="pchip" href="https://labourlaw.muds.co.in/" target="_blank" rel="noopener" style="--i:1" title="Niyam 360"><img src="img/niyam360.png" alt="Niyam 360" width="40" height="40"><span><b>Niyam 360</b><small>Compliance</small></span></a><a class="pchip" href="https://will.muds.co.in/" target="_blank" rel="noopener" style="--i:2" title="Vansh"><img src="img/vansh.png" alt="Vansh" width="40" height="40"><span><b>Vansh</b><small>Wills</small></span></a><a class="pchip" href="https://esopcoin.co.in/" target="_blank" rel="noopener" style="--i:3" title="ESOP Coin"><img src="img/esopcoin.png" alt="ESOP Coin" width="40" height="40"><span><b>ESOP Coin</b><small>ESOP plans</small></span></a><a class="pchip" href="https://smeipo.esopcoin.co.in/" target="_blank" rel="noopener" style="--i:4" title="SME IPO"><img src="img/ipo.png" alt="SME IPO" width="40" height="40"><span><b>SME IPO</b><small>IPO advisory</small></span></a><a class="pchip" href="https://finguard.muds.co.in/" target="_blank" rel="noopener" style="--i:5" title="FinGuard"><img src="img/dpdp.png" alt="FinGuard" width="40" height="40"><span><b>FinGuard</b><small>DPDP</small></span></a></div>
+  </div>
+</nav>
 
 <main id="top">
 <section class="hero">
