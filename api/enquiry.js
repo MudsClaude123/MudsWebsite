@@ -179,7 +179,9 @@ module.exports = async function handler(req, res) {
   // of them confirms the save, so a lead is never lost because one is down.
   const [sheetOk, dbOk] = await Promise.all([
     sheetConfigured ? saveToSheet(record) : Promise.resolve(null),
-    dbConfigured ? saveToSupabase(record) : Promise.resolve(null)
+    // Share Recovery enquiries are written to Supabase by that site itself, so
+    // skip them here to avoid duplicate rows.
+    dbConfigured && !data.form.startsWith('share-') ? saveToSupabase(record) : Promise.resolve(null)
   ]);
 
   if (sheetOk || dbOk) {

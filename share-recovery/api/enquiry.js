@@ -13,6 +13,10 @@
 'use strict';
 
 const SERVICE = 'Recovery of Shares';
+const SOURCES = {
+  'share-hero': 'Share Recovery website - Free case review',
+  'share-popup': 'Share Recovery website - Enquiry popup'
+};
 const STATUS_OPTIONS = [
   'Shareholder is alive',
   'Shareholder has passed away (legal heir)',
@@ -133,8 +137,33 @@ module.exports = async function handler(req, res) {
     + ' | Shareholder: ' + data.status
     + (data.details ? ' | Details: ' + data.details : '')).slice(0, 1000);
 
-  // Forward server-to-server to the main website's enquiry API, which holds the
-  // Apps Script URL and secret and only answers ok:true once the row is saved.
+  const record = {
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
+    service: SERVICE,
+    query,
+    form: 'share-' + data.form
+  };
+
+  // Save to the Google Sheet (via the main website's API) and to Supabase (if
+  // configured in this project) in parallel. Success if at least one confirms.
+  const dbConfigured = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const [sheetOk, dbOk] = await Promise.all([
+    forwardToMain(record),
+    dbConfigured ? saveToSupabase(record) : Promise.resolve(null)
+  ]);
+
+  if (sheetOk || dbOk) {
+    console.log('[share-enquiry] saved', { form: data.form, sheet: sheetOk, database: dbOk });
+    return send(res, 200, { ok: true });
+  }
+  return send(res, 502, { ok: false, error: 'We could not save your details.' });
+};
+
+// Forward server-to-server to the main website's enquiry API, which holds the
+// Apps Script URL and secret and only answers ok:true once the row is saved.
+async function forwardToMain(record) {
   const mainApi = process.env.MAIN_ENQUIRY_API_URL || 'https://mudswebsite.vercel.app/api/enquiry';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
@@ -142,35 +171,54 @@ module.exports = async function handler(req, res) {
     const upstream = await fetch(mainApi, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: data.name,
-        phone: data.phone,
-        email: data.email,
-        service: SERVICE,
-        query,
-        form: 'share-' + data.form
-      }),
+      body: JSON.stringify(record),
       signal: controller.signal
     });
     const text = await upstream.text();
     let result = null;
     try { result = JSON.parse(text); } catch (e) { /* not JSON */ }
-
-    if (upstream.ok && result && result.ok === true) {
-      console.log('[share-enquiry] saved to Google Sheets', { form: data.form });
-      return send(res, 200, { ok: true });
-    }
-    console.error('[share-enquiry] main site API did not confirm save', {
-      status: upstream.status,
-      body: text.slice(0, 300)
-    });
-    return send(res, 502, { ok: false, error: 'We could not save your details.' });
+    if (upstream.ok && result && result.ok === true) return true;
+    console.error('[share-enquiry] main site API did not confirm save', { status: upstream.status, body: text.slice(0, 300) });
+    return false;
   } catch (e) {
     console.error('[share-enquiry] main site API request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
-    return send(res, 502, { ok: false, error: 'We could not save your details.' });
+    return false;
   } finally {
     clearTimeout(timer);
   }
-};
+}
+
+async function saveToSupabase(record) {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY.trim();
+  const url = process.env.SUPABASE_URL.trim().replace(/\/+$/, '') + '/rest/v1/enquiries';
+  const headers = { 'Content-Type': 'application/json', apikey: key, Prefer: 'return=minimal' };
+  if (key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + key; // legacy JWT service_role key
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), UPSTREAM_TIMEOUT_MS);
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        name: record.name,
+        phone: record.phone,
+        email: record.email || null,
+        service: record.service,
+        query: record.query || null,
+        source: SOURCES[record.form],
+        form: record.form
+      }),
+      signal: controller.signal
+    });
+    if (r.ok) return true;
+    console.error('[share-enquiry] Supabase insert failed', { status: r.status, body: (await r.text()).slice(0, 300) });
+    return false;
+  } catch (e) {
+    console.error('[share-enquiry] Supabase request failed:', e && e.name === 'AbortError' ? 'timeout' : e && e.message);
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 module.exports.STATUS_OPTIONS = STATUS_OPTIONS;
