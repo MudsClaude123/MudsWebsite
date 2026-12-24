@@ -102,29 +102,6 @@ async function readBody(req) {
 }
 
 module.exports = async function handler(req, res) {
-  // GET /api/enquiry?check=db — reports whether Supabase is reachable with the
-  // configured key. Returns only status codes and Supabase's error text, never
-  // the URL or key themselves.
-  if (req.method === 'GET' && /[?&]check=db\b/.test(req.url || '')) {
-    const u = process.env.SUPABASE_URL, k = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const out = {
-      urlSet: Boolean(u), keySet: Boolean(k),
-      urlLooksRight: Boolean(u && /^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(u.trim())),
-      keyType: !k ? null : k.trim().startsWith('sb_secret_') ? 'secret' : k.trim().startsWith('sb_publishable_') ? 'publishable' : k.trim().startsWith('eyJ') ? 'legacy-jwt' : 'unknown',
-      keyLength: k ? k.trim().length : 0
-    };
-    if (u && k) {
-      try {
-        const key = k.trim();
-        const h = { apikey: key };
-        if (key.startsWith('eyJ')) h.Authorization = 'Bearer ' + key;
-        const r = await fetch(u.trim().replace(/\/+$/, '') + '/rest/v1/enquiries?select=id&limit=1', { headers: h });
-        out.supabaseStatus = r.status;
-        if (!r.ok) out.supabaseError = (await r.text()).slice(0, 300);
-      } catch (e) { out.fetchError = e && e.message; }
-    }
-    return send(res, 200, out);
-  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return send(res, 405, { ok: false, error: 'Method not allowed.' });
