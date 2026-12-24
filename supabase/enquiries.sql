@@ -20,3 +20,8 @@ create index if not exists enquiries_created_at_idx on public.enquiries (created
 -- Lock the table: no public access. Only the website's server (secret key) can write,
 -- and your team reads it in the Supabase dashboard.
 alter table public.enquiries enable row level security;
+
+-- Newer Supabase projects do not give the API roles access to tables made in
+-- the SQL Editor. Let the server-side secret key (service_role) read and write.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.enquiries to service_role;
